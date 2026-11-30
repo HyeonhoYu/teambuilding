@@ -1,6 +1,6 @@
-# Frog Baby Team Building
+# Team Building Pond
 
-A library of 143 team building games, icebreakers and challenges for classrooms, clubs and staff meetings, hosted by the Frog Baby character.
+A library of 143 team building games, icebreakers and challenges for classrooms, clubs and staff meetings.
 
 ## Features
 - 9 categories: Icebreakers, Communication, Problem Solving & Build, Trust & Cooperation, Active & Outdoor, Creative Projects, Community & Reflection, Discussion, Online & Virtual
@@ -13,7 +13,7 @@ A library of 143 team building games, icebreakers and challenges for classrooms,
 ## Files
 - `index.html`: the page
 - `data.js`: all activities and source list
-- `img/`: Frog Baby poses
+- `img/`: character illustrations
 
 ## Run
 Open `index.html` through any static host. To publish with GitHub Pages: Settings > Pages > Deploy from branch > `main` / root.
