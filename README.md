@@ -14,6 +14,7 @@ A library of 143 team building games, icebreakers and challenges for classrooms,
 - `index.html`: the page
 - `data.js`: all activities and source list
 - `img/`: character illustrations
+- `favicon.svg`, `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`: site icons
 
 ## Run
 Open `index.html` through any static host. To publish with GitHub Pages: Settings > Pages > Deploy from branch > `main` / root.
