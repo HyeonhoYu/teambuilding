@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frog Baby Team Building</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, warm, teacher friendly, but organized like a real resource library
+   IDEA: a lily pond where every activity is a lily pad Frog Baby can hop to
+   PICTURE: big cheering Frog Baby on a pad in a pond scene, friends floating around
+   COLOUR and TYPE: pond green ground, lily green support, overall red accent, star yellow; Baloo 2 + Nunito
+   LAYOUT: pond hero, sticky filter bar, card grid, modal with steps and timer, random pick, tips, sources */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6fbef,#0e1d18);--card:light-dark(#ffffff,#16291f);--ink:light-dark(#173328,#e8f3ea);--soft:light-dark(#4d6b5d,#a9c4b3);
+--pond:light-dark(#1f6a51,#123d30);--pond2:light-dark(#2f8a68,#1a5240);--lily:light-dark(#7cc36b,#5aa64c);--lilyb:light-dark(#e3f3d9,#1e3a2b);
+--red:light-dark(#b8323a,#ef6b6f);--star:#f4c23c;--line:light-dark(#d8e8cf,#24412f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+nav.top{background:var(--pond);color:#fff}
+nav.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-height:60px}
+nav.top .logo{display:flex;align-items:center;gap:8px;font:800 20px "Baloo 2";text-decoration:none}
+nav.top .logo img{height:40px}
+nav.top .links{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.top .links a{text-decoration:none;padding:8px 12px;border-radius:99px;font-weight:700;font-size:15px}
+nav.top .links a:hover{background:rgba(255,255,255,.15)}
+.hero{background:linear-gradient(180deg,var(--pond) 0%,var(--pond2) 100%);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding-top:28px;padding-bottom:36px}
+.hero h1{font-size:clamp(36px,5.2vw,56px)}
+.hero h1 span{color:var(--star)}
+.hero p{font-size:17px;max-width:34em;opacity:.95}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.stat{background:rgba(255,255,255,.12);border-radius:16px;padding:8px 14px}
+.stat b{display:block;font:800 26px "Baloo 2";color:var(--star)}
+.stat small{font-size:13px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:99px;padding:12px 20px;min-height:44px;font-weight:800;background:var(--star);color:#3a2a00;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.alt{background:#fff;color:var(--pond)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.red{background:var(--red);color:#fff}
+.scene{position:relative;aspect-ratio:1.15;max-height:440px;width:100%}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.scene img{position:absolute;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25))}
+.scene .main{width:56%;left:22%;bottom:12%;animation:hop 3.2s ease-in-out infinite}
+.scene .f1{width:24%;left:0;top:6%;transform:rotate(-6deg)}
+.scene .f2{width:24%;right:0;top:2%;transform:rotate(6deg)}
+.scene .f3{width:22%;right:2%;bottom:6%}
+@keyframes hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-14px)}55%{transform:translateY(-14px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.band{padding:clamp(28px,4vw,56px) 0}
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.sec-h h2{font-size:clamp(28px,3.4vw,40px)}
+.sec-h p{margin:4px 0 0;color:var(--soft)}
+.cats{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory}
+.cat{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:4px;width:124px;padding:10px 8px;border-radius:20px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:13px;text-align:center;line-height:1.2}
+.cat img{height:64px;object-fit:contain}
+.cat small{font-weight:600;color:var(--soft)}
+.cat[aria-pressed=true]{border-color:var(--lily);background:var(--lilyb);box-shadow:0 0 0 2px var(--lily) inset}
+@media(min-width:900px){.filters{position:sticky;top:0;z-index:5}}
+.filters{background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.frow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search{flex:1 1 240px;display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:99px;padding:0 14px;min-height:46px}
+.search input{border:0;background:transparent;color:var(--ink);font-size:16px;width:100%;outline:none;padding:10px 0}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 13px;min-height:42px;font-weight:700;font-size:14px}
+.chip[aria-pressed=true]{background:var(--pond);border-color:var(--pond);color:#fff}
+.frow+.frow{margin-top:8px}
+.count{font-weight:800;color:var(--soft);font-size:14px;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:18px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:14px 16px 16px;text-align:left;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(31,106,81,.15)}
+.card .pad{height:110px;border-radius:50% 50% 18px 18px/60% 60% 18px 18px;background:var(--lilyb);display:flex;align-items:end;justify-content:center;margin-bottom:10px;overflow:hidden}
+.card .pad img{height:104px;object-fit:contain}
+.card .kind{font-size:12px;font-weight:800;color:var(--pond2)}
+:root[data-theme=dark] .card .kind{color:var(--lily)}
+.card h3{font-size:22px;margin:2px 0 6px}
+.card p{margin:0 0 10px;color:var(--soft);font-size:15px;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--lilyb);white-space:nowrap}
+.card .open{position:absolute;inset:0;border:0;background:transparent;border-radius:24px}
+.fav{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);box-shadow:0 2px 6px rgba(0,0,0,.12);display:grid;place-items:center}
+.fav svg{width:22px;height:22px;fill:none;stroke:#b98a00;stroke-width:2}
+.fav[aria-pressed=true] svg{fill:var(--star)}
+.empty{grid-column:1/-1;text-align:center;padding:30px}
+.empty img{height:160px}
+dialog{border:0;border-radius:28px;padding:0;max-width:760px;width:calc(100% - 24px);background:var(--card);color:var(--ink);max-height:calc(100vh - 24px)}
+dialog::backdrop{background:rgba(10,40,30,.55)}
+.mhead{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;padding:20px 22px 14px;background:var(--lilyb)}
+.mhead img{width:120px;height:120px;object-fit:contain}
+.mhead h2{font-size:clamp(26px,4vw,36px);margin:2px 0 8px}
+.mbody{padding:16px 22px 22px}
+.mbody h3{font-size:20px;margin:18px 0 6px}
+.mbody ol{padding-left:22px;margin:0}
+.mbody li{margin:6px 0}
+.note{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;background:var(--lilyb);border-radius:18px;padding:10px 14px;margin-top:14px}
+.note img{width:64px}
+.note b{display:block;font-family:"Baloo 2";font-size:17px}
+.timer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding:14px;border:2px dashed var(--line);border-radius:18px}
+.timer .t{font:800 clamp(34px,6vw,46px) "Baloo 2";font-variant-numeric:tabular-nums;min-width:4ch;color:var(--red)}
+.timer button{min-width:44px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800}
+.mfoot{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;padding:0 22px 22px}
+.close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);font-size:22px;color:var(--ink)}
+.src a{font-size:14px;color:var(--soft)}
+.today{padding-bottom:0}
+.tcard{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center;background:var(--card);border:3px solid var(--star);border-radius:28px;padding:18px 22px;box-shadow:0 10px 26px rgba(31,106,81,.12)}
+.tpad{background:var(--lilyb);border-radius:50% 50% 22px 22px/55% 55% 22px 22px;height:180px;display:flex;align-items:end;justify-content:center}
+.tpad img{height:170px;object-fit:contain}
+.tlabel{display:inline-block;background:var(--star);color:#3a2a00;font-weight:800;font-size:13px;border-radius:99px;padding:3px 12px}
+.tcard h2{font-size:clamp(28px,3.6vw,40px);margin:8px 0 6px}
+.tcard p{margin:0 0 10px;color:var(--soft);font-size:17px}
+.more{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:22px}
+.more .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.more small{color:var(--soft);font-weight:700}
+@media(max-width:600px){.tcard{grid-template-columns:1fr;text-align:left}.tpad{height:150px}.tpad img{height:140px}}
+.picker{background:var(--pond);color:#fff}
+.picker .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:center}
+.picker h2{font-size:clamp(28px,3.4vw,40px)}
+.picker select{min-height:44px;border-radius:12px;border:0;padding:0 12px;font-size:16px;background:#fff;color:#173328}
+.pick-out{background:rgba(255,255,255,.1);border-radius:24px;padding:18px;display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;align-items:center;min-height:190px}
+.pick-out img{width:140px;height:150px;object-fit:contain}
+.pick-out h3{font-size:28px;color:var(--star)}
+.spin{animation:spin .6s ease}
+@keyframes spin{0%{transform:scale(.6) rotate(-12deg);opacity:.2}100%{transform:none;opacity:1}}
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.tip{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:start}
+.tip img{width:76px}
+.tip h3{font-size:19px;margin-bottom:4px}
+.tip p{margin:0;font-size:15px;color:var(--soft)}
+.sources li{margin:6px 0}
+footer{background:var(--pond);color:#fff;padding:22px 0;font-size:14px}
+footer .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+footer img{height:56px;vertical-align:middle}
+@media(max-width:760px){.hero .wrap,.picker .wrap{grid-template-columns:1fr}.scene{max-height:330px}}
+@media(max-width:520px){.mhead{grid-template-columns:80px minmax(0,1fr)}.mhead img{width:80px;height:80px}.pick-out{grid-template-columns:90px minmax(0,1fr)}.pick-out img{width:90px;height:100px}nav.top .links{display:none}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+<a class="logo" href="#top"><img src="img/cheer.webp" alt="">Frog Baby Team Building</a>
+<div class="links"><a href="#today">Today's pick</a><a href="#library">Activities</a><a href="#pick">Pick for me</a><a href="#tips">Facilitation tips</a><a href="#sources">Sources</a></div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<div>
+<h1>Hop into teamwork with <span>Frog Baby</span></h1>
+<p>A pond full of team building games, icebreakers and challenges for classrooms, clubs and staff meetings. Every activity comes with step by step directions, materials, a facilitation tip, a debrief question and a built-in timer.</p>
+<div class="stats" id="stats"></div>
+<div class="cta"><a class="btn" href="#library">Browse activities</a><a class="btn alt" href="#pick">Pick one for me</a></div>
+</div>
+<div class="scene" aria-hidden="true">
+<svg viewBox="0 0 400 350" preserveAspectRatio="xMidYMid meet">
+<ellipse cx="200" cy="292" rx="195" ry="52" fill="#1a5a44" opacity=".55"/>
+<ellipse cx="200" cy="288" rx="170" ry="40" fill="#2c7a5c" opacity=".7"/>
+<g fill="none" stroke="#9fe0c4" stroke-width="2" opacity=".5"><ellipse cx="200" cy="288" rx="120" ry="24"/><ellipse cx="200" cy="288" rx="150" ry="32" opacity=".6"/></g>
+<path d="M108 282 a92 26 0 1 0 184 0 a92 26 0 1 0 -184 0 M200 282 L292 270" fill="#6fbb5c"/>
+<ellipse cx="200" cy="280" rx="92" ry="24" fill="#86cf72"/>
+<path d="M200 280 L290 268" stroke="#4f9a44" stroke-width="4"/>
+<g fill="#f4c23c" opacity=".9"><circle cx="40" cy="190" r="4"/><circle cx="360" cy="160" r="3"/><circle cx="320" cy="60" r="2.5"/><circle cx="80" cy="40" r="3"/></g>
+</svg>
+<img class="f1" src="img/music.webp" alt="">
+<img class="f2" src="img/hearts.webp" alt="">
+<img class="main" src="img/cheer.webp" alt="Frog Baby cheering with two frog friends">
+<img class="f3" src="img/gift.webp" alt="">
+</div>
+</div></header>
+
+<main>
+<section class="band today" id="today"><div class="wrap">
+<div class="tcard">
+<div class="tpad"><img id="tImg" src="img/cheer.webp" alt=""></div>
+<div><span class="tlabel" id="tDate">Today's pick</span><h2 id="tName"></h2><p id="tDesc"></p><div class="tags" id="tTags"></div>
+<div class="cta" style="margin-top:14px"><button class="btn red" id="tOpen">See directions</button><a class="btn ghost" href="#pick">Pick something else</a></div></div>
+</div>
+</div></section>
+<section class="band" id="library"><div class="wrap">
+<div class="sec-h"><div><h2>Activity library</h2><p>Tap a category, filter by age and time, then open any card for full directions.</p></div></div>
+<div class="cats" id="cats" role="group" aria-label="Categories"></div>
+</div>
+<div class="filters"><div class="wrap">
+<div class="frow">
+<label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search activities, materials, or skills" aria-label="Search activities"></label>
+<button class="chip" id="favOnly" aria-pressed="false">Favorites</button>
+<button class="chip" id="clear">Clear</button>
+</div>
+<div class="frow" id="audRow" role="group" aria-label="Audience"></div>
+<div class="frow" id="moreRow" role="group" aria-label="More filters"><span class="count" id="count"></span></div>
+</div></div>
+<div class="wrap"><div class="grid" id="grid"></div>
+<div class="more" id="more"></div>
+<div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap" id="favTools" hidden><button class="btn ghost" id="copyFav">Copy my favorites as a plan</button><span id="copyMsg" style="align-self:center;color:var(--soft)"></span></div>
+</div>
+</section>
+
+<section class="band picker" id="pick"><div class="wrap">
+<div>
+<h2>Can't decide? Let Frog Baby pick.</h2>
+<p>Choose who you are teaching and how much time you have.</p>
+<div class="frow">
+<select id="pAud" aria-label="Audience"><option value="">Any age</option></select>
+<select id="pTime" aria-label="Time"><option value="">Any length</option><option value="10">10 minutes or less</option><option value="20">20 minutes or less</option><option value="40">40 minutes or less</option></select>
+<select id="pSet" aria-label="Setting"><option value="">Any setting</option><option value="o">Online friendly</option><option value="m">No materials</option><option value="out">Outdoor option</option></select>
+</div>
+<div class="cta" style="margin-top:14px"><button class="btn" id="pickBtn">Pick an activity</button></div>
+</div>
+<div class="pick-out" id="pickOut"><img src="img/gift.webp" alt=""><div><h3>Ready when you are</h3><p>Press the button and Frog Baby will open a surprise activity that fits your group.</p></div></div>
+</div></section>
+
+<section class="band" id="tips"><div class="wrap">
+<div class="sec-h"><div><h2>Facilitation tips</h2><p>Small moves that make team building feel worthwhile instead of awkward.</p></div></div>
+<div class="tips">
+<div class="tip"><img src="img/explore.webp" alt=""><div><h3>Go first</h3><p>Answer the question yourself to break the ice and show the level of sharing you expect.</p></div></div>
+<div class="tip"><img src="img/giggle.webp" alt=""><div><h3>Ask questions anyone can answer</h3><p>Choose prompts that do not require private details, keep the conversation moving and leave room for laughter.</p></div></div>
+<div class="tip"><img src="img/relax.webp" alt=""><div><h3>Keep pressure low for adults</h3><p>Staff often connect more through conversation-based activities than through high-stakes competitions.</p></div></div>
+<div class="tip"><img src="img/umbrella.webp" alt=""><div><h3>Offer a way to pass</h3><p>Let anyone skip a question, observe, or take a helper role. Plan for mobility needs before choosing an active game.</p></div></div>
+<div class="tip"><img src="img/plant.webp" alt=""><div><h3>Spread it across the year</h3><p>Short activities across a semester build community better than a single long event.</p></div></div>
+<div class="tip"><img src="img/magnifier.webp" alt=""><div><h3>Always debrief</h3><p>Two minutes of ‘What helped our team? What would we change?’ turns a game into a lesson about collaboration.</p></div></div>
+</div>
+</div></section>
+
+<section class="band" id="sources" style="padding-top:0"><div class="wrap">
+<div class="sec-h"><div><h2>Sources</h2><p>Activities were gathered from these collections and rewritten as step by step guides.</p></div></div>
+<ul class="sources" id="srcList"></ul>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span><img src="img/walk.webp" alt=""> Frog Baby Team Building Pond</span><a href="https://buymeacoffee.com/henryyu">Enjoying this? Support the project on Buy Me a Coffee</a></div></footer>
+
+<dialog id="dlg" aria-labelledby="mTitle"><div style="position:relative">
+<button class="close" id="mClose" aria-label="Close">×</button>
+<div class="mhead"><img id="mImg" alt=""><div><span class="kind" id="mKind"></span><h2 id="mTitle"></h2><div class="tags" id="mTags"></div></div></div>
+<div class="mbody">
+<p id="mDesc" style="font-size:17px;margin:0"></p>
+<h3>Materials</h3><p id="mMat" style="margin:0"></p>
+<h3>How to play</h3><ol id="mSteps"></ol>
+<div class="note"><img src="img/explore.webp" alt=""><div><b>Frog Baby tip</b><span id="mTip"></span></div></div>
+<div class="note"><img src="img/daydream.webp" alt=""><div><b>Debrief question</b><span id="mQ"></span></div></div>
+<div class="timer"><span class="t" id="tDisp">05:00</span><button id="tMinus" aria-label="Minus one minute">-1</button><button id="tPlus" aria-label="Plus one minute">+1</button><button id="tGo" class="btn red" style="border:0">Start</button><button id="tReset">Reset</button><span id="tMsg" style="font-weight:800"></span></div>
+<h3>Sources</h3><div class="src" id="mSrc"></div>
+</div>
+<div class="mfoot"><button class="btn ghost" id="mPrev">Previous</button><button class="btn ghost" id="mCopy">Copy directions</button><button class="btn ghost" id="mNext">Next</button></div>
+</div></dialog>
+
+<script src="data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+ACTS.forEach((a,i)=>a.id=i);
+const st={cat:"",aud:new Set(),time:"",none:false,online:false,out:false,favOnly:false,q:""};
+let favs=new Set(store.get("fbFavs",[]));
+const poseOf=a=>{const l=CATS[a.c].ps;return l[a.id%l.length]};
+const timeTxt=a=>a.t[0]===a.t[1]?a.t[0]+" min":a.t[0]+"-"+a.t[1]+" min";
+const audTxt=a=>[...a.a].map(k=>AUD[k]).join(", ");
+
+$("#stats").innerHTML=[[ACTS.length,"activities"],[Object.keys(CATS).length,"categories"],[ACTS.filter(a=>a.o).length,"online friendly"],[ACTS.filter(a=>!a.m||a.m==="None").length,"no materials"]].map(([n,l])=>`<div class="stat"><b>${n}</b><small>${l}</small></div>`).join("");
+
+const catBtns=[["","All activities","cheer",ACTS.length],...Object.entries(CATS).map(([k,c])=>[k,c.label,c.pose,ACTS.filter(a=>a.c===k).length])];
+$("#cats").innerHTML=catBtns.map(([k,l,p,n])=>`<button class="cat" data-cat="${k}" aria-pressed="${k===""}"><img src="img/${p}.webp" alt="" loading="lazy">${esc(l)}<small>${n}</small></button>`).join("");
+$("#cats").addEventListener("click",e=>{const b=e.target.closest(".cat");if(!b)return;st.cat=b.dataset.cat;document.querySelectorAll(".cat").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+
+$("#audRow").innerHTML=Object.entries(AUD).map(([k,l])=>`<button class="chip" data-aud="${k}" aria-pressed="false">${l}</button>`).join("")+
+`<button class="chip" data-time="10" aria-pressed="false">Quick: 10 min or less</button><button class="chip" data-time="20" aria-pressed="false">20 min or less</button><button class="chip" data-time="long" aria-pressed="false">Longer projects</button>`;
+$("#moreRow").insertAdjacentHTML("afterbegin",`<button class="chip" data-flag="none" aria-pressed="false">No materials</button><button class="chip" data-flag="online" aria-pressed="false">Online friendly</button><button class="chip" data-flag="out" aria-pressed="false">Outdoor option</button>`);
+document.querySelector(".filters").addEventListener("click",e=>{
+const b=e.target.closest(".chip");if(!b)return;
+if(b.dataset.aud){const k=b.dataset.aud;st.aud.has(k)?st.aud.delete(k):st.aud.add(k);b.setAttribute("aria-pressed",st.aud.has(k))}
+else if(b.dataset.time){st.time=st.time===b.dataset.time?"":b.dataset.time;document.querySelectorAll("[data-time]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.time===st.time))}
+else if(b.dataset.flag){const f=b.dataset.flag;st[f]=!st[f];b.setAttribute("aria-pressed",st[f])}
+else if(b.id==="favOnly"){st.favOnly=!st.favOnly;b.setAttribute("aria-pressed",st.favOnly)}
+else if(b.id==="clear"){Object.assign(st,{cat:"",time:"",none:false,online:false,out:false,favOnly:false,q:""});st.aud.clear();$("#q").value="";document.querySelectorAll(".filters [aria-pressed]").forEach(x=>x.setAttribute("aria-pressed","false"));document.querySelectorAll(".cat").forEach(x=>x.setAttribute("aria-pressed",x.dataset.cat===""))}
+render()});
+$("#q").addEventListener("input",e=>{st.q=e.target.value.trim().toLowerCase();render()});
+
+const noMat=a=>!a.m||a.m==="None"||a.m==="Open space";
+function match(a){
+if(st.cat&&a.c!==st.cat)return false;
+if(st.aud.size&&![...st.aud].some(k=>a.a.includes(k)))return false;
+if(st.time==="10"&&a.t[0]>10)return false;
+if(st.time==="20"&&a.t[0]>20)return false;
+if(st.time==="long"&&a.t[1]<30)return false;
+if(st.none&&!noMat(a))return false;
+if(st.online&&!(a.o||a.c==="online"))return false;
+if(st.out&&!a.out)return false;
+if(st.favOnly&&!favs.has(a.id))return false;
+if(st.q){const h=(a.n+" "+a.d+" "+a.m+" "+a.s.join(" ")+" "+a.tip+" "+CATS[a.c].label).toLowerCase();if(!h.includes(st.q))return false}
+return true}
+let shown=[],limit=8;const PAGE=8;
+const star=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>`;
+function render(reset=true){
+if(reset)limit=PAGE;
+shown=ACTS.filter(match);
+$("#count").textContent=shown.length+" of "+ACTS.length+" activities match";
+$("#grid").innerHTML=shown.length?shown.slice(0,limit).map(a=>`<article class="card"><button class="fav" data-fav="${a.id}" aria-pressed="${favs.has(a.id)}" aria-label="Favorite ${esc(a.n)}">${star}</button>
+<div class="pad"><img src="img/${poseOf(a)}.webp" alt="" loading="lazy"></div>
+<span class="kind">${esc(CATS[a.c].label)}</span><h3>${esc(a.n)}</h3><p>${esc(a.d)}</p>
+<div class="tags"><span class="tag">${timeTxt(a)}</span><span class="tag">${esc(a.g)}</span>${a.o||a.c==="online"?'<span class="tag">Online</span>':""}${noMat(a)?'<span class="tag">No materials</span>':""}</div>
+<button class="open" data-open="${a.id}" aria-label="Open ${esc(a.n)}"></button></article>`).join("")
+:`<div class="empty"><img src="img/shocked.webp" alt=""><h3>No activities match yet</h3><p>Try removing a filter or searching a different word.</p></div>`;
+$("#favTools").hidden=!favs.size;
+const rest=shown.length-Math.min(limit,shown.length);
+$("#more").innerHTML=rest>0?`<small>Showing ${Math.min(limit,shown.length)} of ${shown.length}</small><div class="row"><button class="btn" data-more="page">Show ${Math.min(PAGE,rest)} more</button><button class="btn ghost" data-more="all">Show all ${shown.length}</button></div>`
+:(shown.length>PAGE?`<small>Showing all ${shown.length}</small><div class="row"><button class="btn ghost" data-more="less">Show fewer</button></div>`:"")}
+$("#more").addEventListener("click",e=>{const b=e.target.closest("[data-more]");if(!b)return;const m=b.dataset.more;
+if(m==="less"){render();$("#library").scrollIntoView({behavior:"smooth"});return}
+const y=window.scrollY;limit=m==="all"?shown.length:limit+PAGE;render(false);window.scrollTo(0,y)});
+$("#grid").addEventListener("click",e=>{
+const f=e.target.closest("[data-fav]");if(f){const id=+f.dataset.fav;favs.has(id)?favs.delete(id):favs.add(id);store.set("fbFavs",[...favs]);f.setAttribute("aria-pressed",favs.has(id));$("#favTools").hidden=!favs.size;if(st.favOnly)render();return}
+const o=e.target.closest("[data-open]");if(o)openAct(+o.dataset.open)});
+
+const plain=a=>`${a.n}\n${CATS[a.c].label} | ${timeTxt(a)} | Group: ${a.g} | Ages: ${audTxt(a)}\nMaterials: ${a.m||"None"}\n${a.s.map((s,i)=>`${i+1}. ${s}`).join("\n")}\nTip: ${a.tip}\nDebrief: ${a.q}`;
+async function copy(text,el,ok){try{await navigator.clipboard.writeText(text);el.textContent=ok}catch(e){el.textContent="Copy is blocked here. Select the text manually."}setTimeout(()=>{el.textContent=el.dataset.orig||""},2200)}
+$("#copyFav").addEventListener("click",()=>{const list=ACTS.filter(a=>favs.has(a.id)).map(plain).join("\n\n");copy("My team building plan\n\n"+list,$("#copyMsg"),"Copied "+favs.size+" activities")});
+
+const dlg=$("#dlg");let cur=null,secs=300,left=300,iv=null;
+function setT(s){left=Math.max(0,s);const m=Math.floor(left/60),r=left%60;$("#tDisp").textContent=String(m).padStart(2,"0")+":"+String(r).padStart(2,"0")}
+function stopT(){clearInterval(iv);iv=null;$("#tGo").textContent="Start"}
+function openAct(id){
+const a=ACTS[id];cur=id;stopT();
+$("#mImg").src="img/"+poseOf(a)+".webp";$("#mKind").textContent=CATS[a.c].label;$("#mTitle").textContent=a.n;
+$("#mTags").innerHTML=[timeTxt(a),"Group: "+a.g,audTxt(a)].concat(a.o||a.c==="online"?["Online friendly"]:[]).concat(a.out?["Outdoor option"]:[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("");
+$("#mDesc").textContent=a.d;$("#mMat").textContent=a.m||"None";
+$("#mSteps").innerHTML=a.s.map(s=>`<li>${esc(s)}</li>`).join("");
+$("#mTip").textContent=a.tip;$("#mQ").textContent=a.q;
+$("#mSrc").innerHTML=a.src.map(k=>`<a href="${SOURCES[k][1]}">${esc(SOURCES[k][0])}</a>`).join("<br>");
+secs=Math.min(a.t[1],60)*60;setT(secs);$("#tMsg").textContent="";$("#mCopy").textContent="Copy directions";
+if(!dlg.open)dlg.showModal();dlg.querySelector(".mbody").scrollTop=0}
+$("#mClose").addEventListener("click",()=>{stopT();dlg.close()});
+dlg.addEventListener("click",e=>{if(e.target===dlg){stopT();dlg.close()}});
+dlg.addEventListener("close",stopT);
+const step=d=>{const list=shown.length?shown:ACTS;let i=list.findIndex(a=>a.id===cur);i=(i+d+list.length)%list.length;openAct(list[i].id)};
+$("#mPrev").addEventListener("click",()=>step(-1));$("#mNext").addEventListener("click",()=>step(1));
+$("#mCopy").addEventListener("click",e=>{e.target.dataset.orig="Copy directions";copy(plain(ACTS[cur]),e.target,"Copied!")});
+$("#tGo").addEventListener("click",()=>{if(iv){stopT();return}if(left<=0)setT(secs);$("#tMsg").textContent="";$("#tGo").textContent="Pause";iv=setInterval(()=>{setT(left-1);if(left<=0){stopT();$("#tMsg").textContent="Time is up!"}},1000)});
+$("#tReset").addEventListener("click",()=>{stopT();setT(secs);$("#tMsg").textContent=""});
+$("#tPlus").addEventListener("click",()=>{secs+=60;setT(left+60)});
+$("#tMinus").addEventListener("click",()=>{secs=Math.max(60,secs-60);setT(left-60)});
+
+$("#pAud").insertAdjacentHTML("beforeend",Object.entries(AUD).map(([k,l])=>`<option value="${k}">${l}</option>`).join(""));
+const poses=["surprised","shocked","giggle","cake","lollipop","golf","dance","camera"];
+$("#pickBtn").addEventListener("click",()=>{
+const au=$("#pAud").value,tm=+$("#pTime").value,se=$("#pSet").value;
+const pool=ACTS.filter(a=>(!au||a.a.includes(au))&&(!tm||a.t[0]<=tm)&&(!se||(se==="o"?(a.o||a.c==="online"):se==="m"?noMat(a):a.out)));
+const out=$("#pickOut");
+if(!pool.length){out.innerHTML=`<img src="img/grumpy.webp" alt=""><div><h3>Hmm, nothing fits</h3><p>Try a longer time or a different setting.</p></div>`;return}
+const a=pool[Math.floor(Math.random()*pool.length)];
+out.innerHTML=`<img class="spin" src="img/${poses[Math.floor(Math.random()*poses.length)]}.webp" alt=""><div><span style="font-weight:800;opacity:.85">${esc(CATS[a.c].label)} | ${timeTxt(a)}</span><h3>${esc(a.n)}</h3><p>${esc(a.d)}</p><div class="cta"><button class="btn" data-open="${a.id}">Open directions</button><button class="btn alt" id="again">Pick again</button></div></div>`});
+$("#pickOut").addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o)openAct(+o.dataset.open);if(e.target.id==="again")$("#pickBtn").click()});
+
+{const d=new Date(),key=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();let h=2166136261;for(const c of key){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}
+const a=ACTS[h%ACTS.length];
+$("#tDate").textContent="Today's pick for "+d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+$("#tImg").src="img/"+poseOf(a)+".webp";$("#tName").textContent=a.n;$("#tDesc").textContent=a.d;
+$("#tTags").innerHTML=[CATS[a.c].label,timeTxt(a),"Group: "+a.g,audTxt(a)].map(t=>`<span class="tag">${esc(t)}</span>`).join("");
+$("#tOpen").addEventListener("click",()=>openAct(a.id))}
+$("#srcList").innerHTML=Object.values(SOURCES).map(([t,u])=>`<li><a href="${u}">${esc(t)}</a></li>`).join("");
+render();
+}
+</script>
+</body>
+</html>
